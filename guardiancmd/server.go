@@ -119,6 +119,10 @@ var (
 
 		// We allow these
 		{Access: "rwm", Type: fuseDevice.Type, Major: intRef(fuseDevice.Major), Minor: intRef(fuseDevice.Minor), Allow: true},
+
+		// Loop devices (privileged containers only)
+		{Access: "rwm", Type: "b", Major: intRef(7), Minor: deviceWildcard(), Allow: true},        // /dev/loop*
+		{Access: "rwm", Type: "c", Major: intRef(10), Minor: intRef(237), Allow: true},           // /dev/loop-control
 	}
 )
 
